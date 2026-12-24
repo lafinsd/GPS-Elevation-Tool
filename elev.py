@@ -6,12 +6,12 @@ URL = "https://epqs.nationalmap.gov/v1/json"
 def query(row):
     params = urllib.parse.urlencode({
         "x": row["lon"], "y": row["lat"], "wkid": 4326,
-        "units": "Meters", "includeDate": "false"})
+        "units": "Feet", "includeDate": "false"})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(f"{URL}?{params}", timeout=30) as r:
                 d = json.load(r)
-            v = float(d["value"])*3.28084
+            v = float(d["value"])
             row["elev_f"] = "" if v <= -999999 else v
             row["resolution_m"] = d.get("resolution", "")
             return row
