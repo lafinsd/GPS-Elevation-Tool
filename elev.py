@@ -12,9 +12,9 @@ def query(row):
             with urllib.request.urlopen(f"{URL}?{params}", timeout=30) as r:
                 d = json.load(r)
             v = float(d["value"])
-#           v = float(d["value"])
             row["elev_f"] = "" if v <= -999999 else v
             row["resolution_m"] = d.get("resolution", "")
+            time.sleep(0.25)   # Pause 250ms before this thread takes another row
             return row
         except Exception:
             time.sleep(2 ** attempt)
