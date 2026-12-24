@@ -11,8 +11,8 @@ def query(row):
         try:
             with urllib.request.urlopen(f"{URL}?{params}", timeout=30) as r:
                 d = json.load(r)
-            v = float(d["value"])
-            row["elev_m"] = "" if v <= -999999 else v
+            v = float(d["value"])*3.28084
+            row["elev_f"] = "" if v <= -999999 else v
             row["resolution_m"] = d.get("resolution", "")
             return row
         except Exception as e:
