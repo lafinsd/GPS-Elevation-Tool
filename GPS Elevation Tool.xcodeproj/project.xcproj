@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "path": "elev.py" },
   ],
   "targets": [
     {
