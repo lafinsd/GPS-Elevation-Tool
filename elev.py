@@ -26,16 +26,19 @@ if len(sys.argv) != 3:
 in_path, out_path = sys.argv[1], sys.argv[2]
 
 with open(in_path, newline="") as f:
-    rows = list(csv.DictReader(f))
+    reader = csv.DictReader(f)
+    in_fields = reader.fieldnames
+    rows = list(reader)
 
 with ThreadPoolExecutor(max_workers=4) as ex:
     out = list(ex.map(query, rows))
 
-fields = list(rows[0].keys()) + ["elev_m", "resolution_m"]
+fields = in_fields + ["elev_m", "resolution_m"]
 with open(out_path, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields)
     w.writeheader()
     w.writerows(out)
+
 
 errors = sum(1 for r in out if r["elev_m"] == "ERROR")
 print(f"Wrote {len(out)} rows to {out_path} ({errors} errors)", file=sys.stderr)
